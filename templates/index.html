@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denival Neto T.I | Future Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f8fafc; overflow-x: hidden; }
+        .font-future { font-family: 'Orbitron', sans-serif; }
+        
+        /* 🚀 FUNDO ANIMADO DE T.I (TECH GRID) */
+        .tech-grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-size: 60px 60px;
+            background-image:
+              linear-gradient(to right, rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+            animation: moveGrid 15s linear infinite;
+            z-index: 0;
+        }
+        @keyframes moveGrid {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(60px) translateX(60px); }
+        }
+        
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; pointer-events: none;}
+        
+        /* 🚀 CARROSSEL DE TECNOLOGIAS */
+        .marquee-container { overflow: hidden; white-space: nowrap; width: 100%; background: rgba(2, 6, 23, 0.8); border-top: 1px solid rgba(59,130,246,0.1); border-bottom: 1px solid rgba(59,130,246,0.1); padding: 15px 0; display: flex; }
+        .marquee-content { display: flex; animation: marquee 25s linear infinite; min-w-full flex-shrink-0; justify-content: space-around; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        
+        /* 🚀 EFEITO SURREAL DOS CARDS (CYBER-CARD) */
+        .cyber-card {
+            position: relative;
+            background: rgba(11, 17, 32, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.15), transparent);
+            transition: left 0.7s ease;
+            transform: skewX(-20deg);
+            pointer-events: none;
+        }
+        .cyber-card:hover::before {
+            left: 150%;
+        }
+        .cyber-card:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px -10px rgba(59, 130, 246, 0.4);
+        }
+
+        .neon-text { text-shadow: 0 0 20px rgba(59, 130, 246, 0.8); }
+        .icon-glow-blue { filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8)); }
+        .icon-glow-purple { filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.8)); }
+        .icon-glow-green { filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.8)); }
+        .icon-glow-orange { filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.8)); }
+        .icon-glow-red { filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.8)); }
+        .icon-glow-cyan { filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.8)); }
+
+        @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+        .btn-anydesk { animation: pulse-green 2s infinite; }
+
+        .input-futurista { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(59, 130, 246, 0.3); color: white; transition: all 0.3s; }
+        .input-futurista:focus { border-color: #3b82f6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); outline: none; }
+        
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+
+        /* 🚀 ANIMAÇÕES DO CYBER-MASCOTE INJETADAS AQUI */
+        #cyber-pet-container { position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.1s ease-out; }
+        .pet-float { animation: floating 3s ease-in-out infinite; font-size: 35px; filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.8)); display: inline-block; }
+        @keyframes floating { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(10deg); } }
+        
+        .pet-dead { animation: die 1s forwards cubic-bezier(0.5, 0, 1, 1); }
+        @keyframes die {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; filter: drop-shadow(0 0 20px red); }
+            100% { transform: translateY(500px) rotate(360deg) scale(0); opacity: 0; filter: drop-shadow(0 0 0px red); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 relative">
+
+    <div id="cyber-pet-container" style="left: -100px; top: -100px;">
+        <div id="cyber-pet" class="pet-float">👾</div>
+    </div>
+
+    <div class="tech-grid-bg"></div>
+    <div id="particles-js"></div>
+    <div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <div class="flex flex-col min-h-screen relative z-10">
+        
+        <nav class="p-6 fixed w-full z-50 backdrop-blur-lg bg-slate-950/60 border-b border-white/5">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="font-future text-2xl font-black text-blue-500 italic tracking-tighter">
+                    DENIVAL<span class="text-white">NETO.TI</span>
+                </div>
+                <a href="https://wa.me/5566981289787" target="_blank" class="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-xl font-bold text-xs tracking-widest transition-all uppercase shadow-[0_0_15px_rgba(59,130,246,0.4)]">Suporte Imediato</a>
+            </div>
+        </nav>
+
+        <main class="flex-grow pt-32 pb-20 w-full">
+            
+            <div class="px-6 max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row gap-12 items-center mb-16 mt-10">
+                    
+                    <div class="lg:w-1/2 text-left">
+                        <div class="inline-block border border-blue-500/50 bg-blue-500/10 text-blue-400 px-4 py-1 rounded-full text-xs font-future tracking-widest mb-6 shadow-[0_0_10px_rgba(59,130,246,0.2)]">
+                            LABORATÓRIO DE T.I ONLINE 🟢
+                        </div>
+                        
+                        <h1 class="font-future text-5xl md:text-6xl font-black mb-6 leading-tight italic uppercase">
+                            RESOLUÇÃO <br><span class="text-blue-500 neon-text">EXTREMA</span>
+                        </h1>
+                        
+                        <p class="text-gray-400 text-lg mb-10 font-light leading-relaxed">
+                            O seu QG de tecnologia em Santa Terezinha - MT. Especialista em manutenção de computadores, impressoras, reparo em placas e criação de sites modernos.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#servicos" class="border border-blue-500/50 hover:bg-blue-500/10 text-blue-400 px-8 py-3 rounded-xl font-future text-xs tracking-widest transition-all">VER SERVIÇOS</a>
+                            <a href="#tabela-precos" class="border border-green-500/50 hover:bg-green-500/10 text-green-400 px-8 py-3 rounded-xl font-future text-xs tracking-widest transition-all">TABELA DE PREÇOS</a>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 w-full max-w-lg mx-auto lg:ml-auto">
+                        <div class="bg-slate-900/50 p-8 rounded-3xl border border-blue-500/30 shadow-[0_0_40px_rgba(59,130,246,0.15)] relative overflow-hidden backdrop-blur-md">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                            <h2 class="font-future text-2xl text-white mb-1 italic text-left">ABRIR <span class="text-blue-500">CHAMADO</span></h2>
+                            <p class="text-gray-400 text-left mb-6 text-[11px]">Acione o nosso laboratório imediatamente.</p>
+                            
+                            <form id="form-agendamento" class="flex flex-col gap-4 text-left relative z-10">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-blue-400 text-[10px] font-future mb-1 tracking-widest">SEU NOME_</label>
+                                        <input type="text" id="nome" required class="input-futurista w-full p-2.5 rounded-lg text-sm" placeholder="Nome completo">
+                                    </div>
+                                    <div>
+                                        <label class="block text-blue-400 text-[10px] font-future mb-1 tracking-widest">WHATSAPP_</label>
+                                        <input type="tel" id="telefone" required class="input-futurista w-full p-2.5 rounded-lg text-sm" placeholder="(66) 99999-9999">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-blue-400 text-[10px] font-future mb-1 tracking-widest">QUAL O SERVIÇO?_</label>
+                                    <select id="servico" class="input-futurista w-full p-2.5 rounded-lg text-sm appearance-none cursor-pointer">
+                                        <option value="Manutenção de Computador/Notebook">Conserto de PC / Notebook</option>
+                                        <option value="Manutenção de Impressora">Conserto de Impressora</option>
+                                        <option value="Reparo em Placa / Eletrônica">Reparo de Placa / Eletrônica</option>
+                                        <option value="Suporte Remoto / Formatação">Suporte Remoto / Formatação</option>
+                                        <option value="Visita Técnica">Visita Técnica Local</option>
+                                        <option value="Criação de Site / Sistema">Criação de Site / Sistema Web</option>
+                                        <option value="Outro assunto">Outro assunto</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-blue-400 text-[10px] font-future mb-1 tracking-widest">DESCRIÇÃO DO DEFEITO_</label>
+                                    <textarea id="descricao" rows="2" required class="input-futurista w-full p-2.5 rounded-lg text-sm" placeholder="Explique o que está acontecendo..."></textarea>
+                                </div>
+
+                                <button type="button" onclick="enviarParaWhatsApp()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-future py-3 rounded-lg shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all text-sm tracking-widest italic hover:scale-[1.02] mt-2 border border-blue-400">
+                                    ENVIAR PEDIDO 🚀
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="marquee-container mb-20 relative z-20">
+                <div class="marquee-content">
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">CONSERTO DE PLACAS</span><span class="text-blue-500 font-bold px-8">•</span>
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">MANUTENÇÃO DE IMPRESSORAS</span><span class="text-blue-500 font-bold px-8">•</span>
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">FORMATAÇÃO DE PC</span><span class="text-blue-500 font-bold px-8">•</span>
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">LIMPEZA E PREVENÇÃO</span><span class="text-blue-500 font-bold px-8">•</span>
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">CRIAÇÃO DE SITES</span><span class="text-blue-500 font-bold px-8">•</span>
+                </div>
+                <div class="marquee-content">
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">CONSERTO DE PLACAS</span><span class="text-blue-500 font-bold px-8">•</span>
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">MANUTENÇÃO DE IMPRESSORAS</span><span class="text-blue-500 font-bold px-8">•</span>
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">FORMATAÇÃO DE PC</span><span class="text-blue-500 font-bold px-8">•</span>
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">LIMPEZA E PREVENÇÃO</span><span class="text-blue-500 font-bold px-8">•</span>
+                    <span class="font-future text-gray-500 text-sm tracking-[0.2em] px-8">CRIAÇÃO DE SITES</span><span class="text-blue-500 font-bold px-8">•</span>
+                </div>
+            </div>
+
+            <div class="px-6 max-w-7xl mx-auto mb-20" id="servicos">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                    <div class="cyber-card p-8 flex flex-col items-start group">
+                        <div class="w-14 h-14 bg-red-500/10 rounded-xl flex items-center justify-center mb-6 border border-red-500/30 group-hover:bg-red-500/20 transition-all">
+                            <svg class="w-7 h-7 text-red-500 icon-glow-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+                        </div>
+                        <h3 class="font-future text-red-400 text-lg mb-2 italic tracking-wider">REPARO_DE_PLACAS</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">Conserto avançado de placas-mãe. Resolvemos problemas de curto-circuito, solda em componentes e recuperação de peças "mortas".</p>
+                    </div>
+                    <div class="cyber-card p-8 flex flex-col items-start group">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-xl flex items-center justify-center mb-6 border border-cyan-500/30 group-hover:bg-cyan-500/20 transition-all">
+                            <svg class="w-7 h-7 text-cyan-500 icon-glow-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0v-2.94a2.25 2.25 0 0 1 2.25-2.25h6a2.25 2.25 0 0 1 2.25 2.25v2.94ZM15 15h.008v.008H15V15Z" /></svg>
+                        </div>
+                        <h3 class="font-future text-cyan-400 text-lg mb-2 italic tracking-wider">CONSERTO_IMPRESSORAS</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">Manutenção especializada em impressoras Epson, HP e outras. Desentupimento de cabeçote, reset e troca de peças mecânicas.</p>
+                    </div>
+                    <div class="cyber-card p-8 flex flex-col items-start group">
+                        <div class="w-14 h-14 bg-orange-500/10 rounded-xl flex items-center justify-center mb-6 border border-orange-500/30 group-hover:bg-orange-500/20 transition-all">
+                            <svg class="w-7 h-7 text-orange-500 icon-glow-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52v8.636c0 1.381.82 2.506 2.072 2.969C19.544 16.924 18 18.25 18 19.88v1.12m-13.5-16.03c-1.01.143-2.01.317-3 .52m3-.52v8.636c0 1.381-.82 2.506-2.072 2.969C4.456 16.924 6 18.25 6 19.88v1.12" /></svg>
+                        </div>
+                        <h3 class="font-future text-orange-400 text-lg mb-2 italic tracking-wider">BANHO_QUÍMICO</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">Lavagem de componentes contra ferrugem e umidade. Previne a queima de peças e recupera equipamentos que sofreram danos com água.</p>
+                    </div>
+                    <div class="cyber-card p-8 flex flex-col items-start group">
+                        <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 border border-blue-500/30 group-hover:bg-blue-500/20 transition-all">
+                            <svg class="w-7 h-7 text-blue-500 icon-glow-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l1.6-1.6a1 1 0 000-1.4L17.7 4.7a1 1 0 00-1.4 0l-1.6 1.6zm0 0l-1.6 1.6M14.7 6.3L16 4.7m-1.3 1.6h.1M6 6h12v12H6V6zM6 10h12M6 14h12M10 6v12M14 6v12"></path></svg>
+                        </div>
+                        <h3 class="font-future text-blue-400 text-lg mb-2 italic tracking-wider">MANUTENÇÃO_DE_PC</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">Formatação segura com backup, instalação de HDs e SSDs mais rápidos, aumento de memória RAM e limpeza interna de poeira.</p>
+                    </div>
+                    <div class="cyber-card p-8 flex flex-col items-start group">
+                        <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6 border border-purple-500/30 group-hover:bg-purple-500/20 transition-all">
+                            <svg class="w-7 h-7 text-purple-500 icon-glow-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="font-future text-purple-400 text-lg mb-2 italic tracking-wider">CRIAÇÃO_DE_SITES</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">Construção de sites profissionais para a sua loja e sistemas personalizados online para organizar o seu negócio de forma digital.</p>
+                    </div>
+                    <div class="cyber-card p-8 flex flex-col items-start group relative overflow-hidden">
+                        <div class="w-14 h-14 bg-green-500/10 rounded-xl flex items-center justify-center mb-6 border border-green-500/30 group-hover:bg-green-500/20 transition-all">
+                            <svg class="w-7 h-7 text-green-500 icon-glow-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path><path d="M10 13a2.5 2.5 0 115 0a2.5 2.5 0 01-5 0zm2.5 3a4 4 0 100-8"></path></svg>
+                        </div>
+                        <h3 class="font-future text-green-400 text-lg mb-2 italic tracking-wider">SUPORTE_REMOTO</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-6">Arrumamos o seu computador pela internet! Remoção de vírus, instalação de programas e correção de erros sem você sair de casa.</p>
+                        <a href="https://download.anydesk.com/AnyDesk.exe" class="w-full bg-green-600/90 hover:bg-green-500 text-white font-future py-3 rounded-lg transition-all tracking-widest text-[10px] btn-anydesk text-center mt-auto border border-green-400 relative z-20">
+                            ⬇️ BAIXAR ANYDESK
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <section id="tabela-precos" class="px-6 max-w-5xl mx-auto mb-24">
+                <div class="glass p-8 md:p-12 rounded-3xl border border-blue-500/30 shadow-[0_0_30px_rgba(59,130,246,0.1)] relative overflow-hidden">
+                    <div class="absolute top-0 left-1/4 w-1/2 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-80"></div>
+                    
+                    <div class="text-center mb-8">
+                        <h2 class="font-future text-3xl md:text-4xl text-white mb-2 italic">TABELA_DE_<span class="text-green-500">VALORES</span></h2>
+                        <p class="text-gray-400 text-sm mb-2">Transparência total. Confira o investimento base para os nossos principais serviços.</p>
+                        <div class="inline-block bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 px-4 py-1.5 rounded-full text-[10px] font-future tracking-widest">
+                            ⚠️ ATENÇÃO: OS VALORES PODEM VARIAR CONFORME O DEFEITO OU PEÇAS NECESSÁRIAS.
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex flex-col md:flex-row justify-between md:items-center p-5 bg-slate-900/60 border border-white/5 rounded-xl hover:border-blue-500/50 hover:bg-blue-900/10 transition-all group gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-future text-blue-400 text-sm md:text-base tracking-wider">Formatação Premium + Backup</h4>
+                                <p class="text-gray-500 text-[11px] md:text-xs mt-1">Windows 10/11, Pacote Office, Antivírus e salvamos todos os seus arquivos importantes.</p>
+                            </div>
+                            <div class="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto">
+                                <div class="font-mono text-green-400 text-lg md:text-xl font-bold group-hover:scale-105 transition-transform flex items-center gap-1">
+                                    <span class="text-gray-500 text-xs">R$</span> 120<span class="text-sm text-green-600">,00</span>
+                                </div>
+                                <button onclick="pedirServicoRapido('Formatação Premium e Backup')" class="bg-green-600/90 hover:bg-green-500 text-white px-5 py-2.5 rounded-lg font-future text-[10px] tracking-widest transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:scale-105">SOLICITAR 🚀</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row justify-between md:items-center p-5 bg-slate-900/60 border border-white/5 rounded-xl hover:border-blue-500/50 hover:bg-blue-900/10 transition-all group gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-future text-orange-400 text-sm md:text-base tracking-wider">Limpeza Física e Prevenção</h4>
+                                <p class="text-gray-500 text-[11px] md:text-xs mt-1">Remoção profunda de poeira interna, lubrificação de coolers e troca de pasta térmica.</p>
+                            </div>
+                            <div class="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto">
+                                <div class="font-mono text-green-400 text-lg md:text-xl font-bold group-hover:scale-105 transition-transform flex items-center gap-1">
+                                    <span class="text-gray-500 text-xs">R$</span> 100<span class="text-sm text-green-600">,00</span>
+                                </div>
+                                <button onclick="pedirServicoRapido('Limpeza Física e Troca de Pasta Térmica')" class="bg-green-600/90 hover:bg-green-500 text-white px-5 py-2.5 rounded-lg font-future text-[10px] tracking-widest transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:scale-105">SOLICITAR 🚀</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row justify-between md:items-center p-5 bg-slate-900/60 border border-white/5 rounded-xl hover:border-blue-500/50 hover:bg-blue-900/10 transition-all group gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-future text-cyan-400 text-sm md:text-base tracking-wider">Manutenção de Impressoras</h4>
+                                <p class="text-gray-500 text-[11px] md:text-xs mt-1">Desentupimento de cabeçote, reset de almofadas, limpeza e revisão da mecânica.</p>
+                            </div>
+                            <div class="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto">
+                                <div class="font-mono text-green-400 text-lg md:text-xl font-bold group-hover:scale-105 transition-transform flex items-center gap-1">
+                                    <span class="text-gray-500 text-[10px] text-right leading-tight mr-1">a partir de<br>R$</span> 150<span class="text-sm text-green-600">,00</span>
+                                </div>
+                                <button onclick="pedirServicoRapido('Manutenção de Impressora')" class="bg-green-600/90 hover:bg-green-500 text-white px-5 py-2.5 rounded-lg font-future text-[10px] tracking-widest transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:scale-105">SOLICITAR 🚀</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row justify-between md:items-center p-5 bg-slate-900/60 border border-white/5 rounded-xl hover:border-blue-500/50 hover:bg-blue-900/10 transition-all group gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-future text-red-400 text-sm md:text-base tracking-wider">Reparo em Placa-Mãe</h4>
+                                <p class="text-gray-500 text-[11px] md:text-xs mt-1">Análise de curtos em esquemas elétricos, regravação de BIOS e solda BGA/SMD avançada.</p>
+                            </div>
+                            <div class="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto">
+                                <div class="font-mono text-green-400 text-lg md:text-xl font-bold group-hover:scale-105 transition-transform flex items-center gap-1">
+                                    <span class="text-gray-500 text-[10px] text-right leading-tight mr-1">a partir de<br>R$</span> 250<span class="text-sm text-green-600">,00</span>
+                                </div>
+                                <button onclick="pedirServicoRapido('Reparo Avançado em Placa-Mãe')" class="bg-green-600/90 hover:bg-green-500 text-white px-5 py-2.5 rounded-lg font-future text-[10px] tracking-widest transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:scale-105">SOLICITAR 🚀</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row justify-between md:items-center p-5 bg-slate-900/60 border border-white/5 rounded-xl hover:border-blue-500/50 hover:bg-blue-900/10 transition-all group gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-future text-teal-400 text-sm md:text-base tracking-wider">Atendimento Remoto (AnyDesk)</h4>
+                                <p class="text-gray-500 text-[11px] md:text-xs mt-1">Resolvemos problemas de software, lentidão, instalação de impressoras e remoção de vírus online.</p>
+                            </div>
+                            <div class="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto">
+                                <div class="font-mono text-green-400 text-lg md:text-xl font-bold group-hover:scale-105 transition-transform flex items-center gap-1">
+                                    <span class="text-gray-500 text-[10px] text-right leading-tight mr-1">valor base<br>R$</span> 70<span class="text-sm text-green-600">,00</span>
+                                </div>
+                                <button onclick="pedirServicoRapido('Atendimento Remoto via AnyDesk')" class="bg-green-600/90 hover:bg-green-500 text-white px-5 py-2.5 rounded-lg font-future text-[10px] tracking-widest transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:scale-105">SOLICITAR 🚀</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row justify-between md:items-center p-5 bg-slate-900/60 border border-white/5 rounded-xl hover:border-blue-500/50 hover:bg-blue-900/10 transition-all group gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-future text-pink-400 text-sm md:text-base tracking-wider">Visita Técnica (Local)</h4>
+                                <p class="text-gray-500 text-[11px] md:text-xs mt-1">Vamos até a sua casa ou empresa em Santa Terezinha para diagnosticar o problema pessoalmente.</p>
+                            </div>
+                            <div class="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto">
+                                <div class="font-mono text-green-400 text-lg md:text-xl font-bold group-hover:scale-105 transition-transform flex items-center gap-1">
+                                    <span class="text-gray-500 text-[10px] text-right leading-tight mr-1">taxa fixa<br>R$</span> 50<span class="text-sm text-green-600">,00</span>
+                                </div>
+                                <button onclick="pedirServicoRapido('Visita Técnica presencial')" class="bg-green-600/90 hover:bg-green-500 text-white px-5 py-2.5 rounded-lg font-future text-[10px] tracking-widest transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:scale-105">AGENDAR 🚀</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row justify-between md:items-center p-5 bg-slate-900/60 border border-white/5 rounded-xl hover:border-blue-500/50 hover:bg-blue-900/10 transition-all group gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-future text-purple-400 text-sm md:text-base tracking-wider">Criação de Sites e Sistemas Web</h4>
+                                <p class="text-gray-500 text-[11px] md:text-xs mt-1">Landing Pages para vendas, catálogos digitais e sistemas em Python/Flask feitos sob medida.</p>
+                            </div>
+                            <div class="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto">
+                                <div class="font-future text-blue-400 text-sm md:text-md font-bold group-hover:scale-105 transition-transform">
+                                    SOB AVALIAÇÃO
+                                </div>
+                                <button onclick="pedirServicoRapido('Orçamento para Criação de Site/Sistema Web')" class="bg-blue-600/90 hover:bg-blue-500 text-white px-5 py-2.5 rounded-lg font-future text-[10px] tracking-widest transition-all shadow-[0_0_15px_rgba(59,130,246,0.4)] hover:scale-105">ORÇAR 💻</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <div class="fixed bottom-8 left-8 z-[100] glass p-4 rounded-xl border border-blue-500/30 hidden md:block w-64 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+            <div class="flex items-center gap-2 mb-3 border-b border-white/10 pb-2">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.8)]"></div>
+                <span class="text-blue-400 font-future text-[10px] tracking-widest">STATUS_DO_SISTEMA</span>
+            </div>
+            <div class="text-[10px] font-mono text-gray-400 space-y-1.5">
+                <div class="flex justify-between"><span class="text-blue-500">> ATENDIMENTO:</span> <span class="text-white">ATIVO</span></div>
+                <div class="flex justify-between"><span class="text-blue-500">> RESPOSTA:</span> <span class="text-green-400">RÁPIDA</span></div>
+                <div class="flex justify-between"><span class="text-blue-500">> LOCALIDADE:</span> <span class="text-white">Sta Terezinha/MT</span></div>
+                <div class="flex justify-between"><span class="text-blue-500">> SEGURANÇA:</span> <span class="text-green-400">100% GARANTIDA</span></div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-8 right-8 z-[100] w-[350px] md:w-[400px]">
+            <div id="chat-window" class="glass rounded-3xl overflow-hidden shadow-2xl hidden flex flex-col h-[500px] mb-4 border border-blue-500/50">
+                <div class="bg-blue-600 p-4 font-future text-[10px] flex justify-between items-center italic tracking-widest">
+                    <span>CYBER_ASSISTANT_V2.0</span>
+                    <div class="flex gap-4">
+                        <button onclick="limparChat()" class="text-white hover:text-yellow-300 font-bold px-1 transition-colors">LIMPAR 🔄</button>
+                        <button onclick="toggleChat()" class="text-white hover:text-red-400 font-bold px-1 transition-colors">FECHAR [X]</button>
+                    </div>
+                </div>
+                
+                <div id="chat-box" class="flex-1 p-6 overflow-y-auto space-y-4 bg-slate-950/80">
+                    <div class="bg-blue-500/10 border border-blue-500/20 p-4 rounded-2xl rounded-tl-none text-[13px] leading-relaxed shadow-inner">
+                        <strong class="text-blue-500 font-future text-[9px] block mb-1">SISTEMA_CORE:</strong>
+                        Olá! Bem-vindo ao atendimento automatizado da Denival Neto T.I. Como posso te ajudar hoje?
+                    </div>
+                </div>
+
+                <div id="quick-options" class="p-3 bg-slate-900 border-t border-white/10 flex flex-wrap gap-2 justify-center">
+                    <button onclick="enviarOpcao('Preciso de Conserto/Manutenção')" class="bg-blue-600/20 hover:bg-blue-600 border border-blue-500/40 text-blue-300 hover:text-white px-3 py-1.5 rounded-lg text-[11px] font-future transition-all">🔧 CONSERTO</button>
+                    <button onclick="enviarOpcao('Quero um Orçamento')" class="bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-300 hover:text-white px-3 py-1.5 rounded-lg text-[11px] font-future transition-all">💰 ORÇAMENTO</button>
+                    <button onclick="enviarOpcao('Tenho uma dúvida técnica')" class="bg-green-600/20 hover:bg-green-600 border border-green-500/40 text-green-300 hover:text-white px-3 py-1.5 rounded-lg text-[11px] font-future transition-all">❓ DÚVIDA</button>
+                </div>
+
+                <div class="p-4 border-t border-white/10 flex gap-2 bg-slate-900">
+                    <input id="user-input" type="text" class="bg-black/50 border border-white/10 rounded-xl flex-1 px-4 py-3 focus:outline-none focus:border-blue-500 text-sm text-white" placeholder="Digite sua mensagem...">
+                    <button onclick="sendMessage()" class="bg-blue-600 px-5 py-2 rounded-xl hover:bg-blue-400 text-lg">🚀</button>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="float-right w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(59,130,246,0.6)] hover:scale-110 transition-transform border-2 border-slate-900">🤖</button>
+        </div>
+
+        <footer class="py-8 text-center bg-slate-950/80 border-t border-white/5 mt-auto relative z-20">
+            <p class="text-[10px] tracking-[0.8em] text-gray-600 font-future">DESENVOLVIDO POR : DENIVAL NETO T.I</p>
+        </footer>
+    </div>
+
+    <script>
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 40, density: { enable: true, value_area: 800 } },
+                color: { value: "#3b82f6" },
+                shape: { type: "circle" },
+                opacity: { value: 0.3, random: true },
+                size: { value: 2, random: true },
+                line_linked: { enable: true, distance: 180, color: "#3b82f6", opacity: 0.2, width: 1 },
+                move: { enable: true, speed: 0.8, direction: "none", out_mode: "out" }
+            },
+            interactivity: {
+                events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" } },
+                modes: { grab: { distance: 200, line_linked: { opacity: 0.5 } } }
+            },
+            retina_detect: true
+        });
+
+        function pedirServicoRapido(nomeDoServico) {
+            const mensagem = `*NOVO PEDIDO PELO SITE* 🚀\n\nOlá Denival! Gostaria de agendar ou ter mais informações sobre o serviço de:\n\n👉 *${nomeDoServico}*\n\nComo podemos proceder?`;
+            const numeroWhatsApp = "+5566981289787"; 
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+
+        function enviarParaWhatsApp() {
+            const nome = document.getElementById('nome').value;
+            const telefone = document.getElementById('telefone').value;
+            const servico = document.getElementById('servico').value;
+            const descricao = document.getElementById('descricao').value;
+
+            if(!nome || !descricao || !telefone) {
+                alert("Por favor, preencha todos os campos do formulário para o pedido!");
+                return;
+            }
+
+            const mensagem = `*NOVA SOLICITAÇÃO DE SERVIÇO (SITE)* 🚀\n\n*Cliente:* ${nome}\n*Contato:* ${telefone}\n*Serviço:* ${servico}\n\n*Detalhes do Problema/Pedido:*\n"${descricao}"`;
+            const numeroWhatsApp = "+5566981289787"; 
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+
+        function toggleChat() { document.getElementById('chat-window').classList.toggle('hidden'); }
+
+        let memoriaConversa = "IA: Olá! Bem-vindo ao atendimento automatizado da Denival Neto T.I. Como posso te ajudar hoje?\n";
+
+        function limparChat() {
+            memoriaConversa = "IA: Olá! Bem-vindo ao atendimento automatizado da Denival Neto T.I. Como posso te ajudar hoje?\n";
+            document.getElementById('chat-box').innerHTML = `
+                <div class="bg-blue-500/10 border border-blue-500/20 p-4 rounded-2xl rounded-tl-none text-[13px] leading-relaxed shadow-inner">
+                    <strong class="text-blue-500 font-future text-[9px] block mb-1">SISTEMA_CORE:</strong>
+                    Olá! Bem-vindo ao atendimento automatizado da Denival Neto T.I. Como posso te ajudar hoje?
+                </div>
+            `;
+            document.getElementById('quick-options').style.display = 'flex';
+        }
+
+        function enviarOpcao(opcaoText) {
+            document.getElementById('user-input').value = opcaoText;
+            document.getElementById('quick-options').style.display = 'none';
+            sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const chatBox = document.getElementById('chat-box');
+            const message = input.value.trim();
+            if (!message) return;
+
+            document.getElementById('quick-options').style.display = 'none';
+
+            memoriaConversa += "Cliente: " + message + "\n";
+
+            chatBox.innerHTML += `<div class="text-right mb-4"><span class="bg-blue-600/20 border border-blue-500/30 p-3 rounded-2xl rounded-tr-none text-[13px] inline-block shadow-sm">USR: ${message}</span></div>`;
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            const typingId = "typing-" + Date.now();
+            chatBox.innerHTML += `<p id="${typingId}" class="text-blue-500 text-[10px] animate-pulse font-future italic tracking-widest pl-2">PROCESSANDO_DADOS...</p>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message, history: memoriaConversa })
+                });
+                const data = await response.json();
+                document.getElementById(typingId).remove();
+                
+                memoriaConversa += "IA: " + data.response + "\n";
+                
+                chatBox.innerHTML += `<div class="bg-white/5 border border-white/10 p-4 rounded-2xl rounded-tl-none text-[13px] leading-relaxed mb-4 shadow-sm"><strong class="text-blue-500 font-future text-[9px] block mb-1">SISTEMA_CORE:</strong>${data.response}</div>`;
+            } catch (e) {
+                document.getElementById(typingId).remove();
+                chatBox.innerHTML += `<div class="bg-red-500/10 border border-red-500/30 p-4 rounded-2xl rounded-tl-none text-[13px] text-red-400 mb-4"><strong class="font-future text-[9px] block mb-1">ERRO CRÍTICO:</strong>Falha no servidor. Use o formulário.</div>`;
+            }
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+        document.getElementById('user-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+        /* 🚀 SCRIPT DO CYBER MASCOTE INJETADO AQUI */
+        const petContainer = document.getElementById('cyber-pet-container');
+        const pet = document.getElementById('cyber-pet');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let petX = mouseX;
+        let petY = mouseY;
+        let isDead = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animatePet() {
+            if (isDead) return;
+            
+            petX += (mouseX - petX + 30) * 0.05; 
+            petY += (mouseY - petY + 30) * 0.05;
+            
+            if (mouseX < petX) { pet.style.transform = 'scaleX(-1)'; } 
+            else { pet.style.transform = 'scaleX(1)'; }
+
+            petContainer.style.left = petX + 'px';
+            petContainer.style.top = petY + 'px';
+
+            requestAnimationFrame(animatePet);
+        }
+        animatePet(); 
+
+        document.addEventListener('click', () => {
+            if(isDead) return;
+            isDead = true;
+            
+            pet.classList.remove('pet-float');
+            pet.classList.add('pet-dead');
+            
+            setTimeout(() => {
+                isDead = false;
+                pet.classList.remove('pet-dead');
+                pet.classList.add('pet-float');
+                petX = mouseX; 
+                petY = mouseY;
+                animatePet(); 
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
